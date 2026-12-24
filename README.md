@@ -56,11 +56,9 @@ Configuration is documented in [`.env.example`](./.env.example):
 | `CLERK_SECRET_KEY` | Required | Server-side Clerk authentication |
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL` / `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | Optional | Custom authentication routes |
 | `UPLOADTHING_TOKEN` | Optional | Profile-image uploads |
-| `GATES_ORG_ID` | Production | Organization that stores the fleet gate flags |
-| `GATES_APP_ID=budget` | Production | This deployment's gate key |
 
-Production middleware reads the fleet gate configuration even when the gate is
-unlocked, so both `GATES_*` values are required in production.
+With Clerk's live key, people sign in at `auth.uptonm.dev` and `/signin` leads
+there. With a development key, `/signin` shows its own form.
 
 ## Development
 
@@ -69,6 +67,7 @@ unlocked, so both `GATES_*` values are required in production.
 | `bun run dev` | Start the Next.js development server |
 | `bun run build` | Create a production build |
 | `bun run typecheck` | Run TypeScript without emitting files |
+| `bun test` | Check that a sign-in finds the right owner of the data |
 | `bun run check` | Check formatting and lint rules with Biome |
 | `bun run db:push` | Apply the Prisma schema without a migration |
 | `bun run db:studio` | Inspect the database with Prisma Studio |
