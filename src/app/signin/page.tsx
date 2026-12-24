@@ -3,10 +3,15 @@ import { auth } from "@clerk/nextjs/server";
 import { PiggyBank } from "lucide-react";
 import { redirect } from "next/navigation";
 
+import { signInPage } from "~/lib/auth-site";
+
 export default async function SignInPage() {
   const { userId } = await auth();
   if (userId) {
     redirect("/");
+  }
+  if (signInPage) {
+    redirect(signInPage);
   }
 
   return (

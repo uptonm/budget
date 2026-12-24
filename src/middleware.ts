@@ -1,27 +1,22 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
 
-import { isAppGated } from "~/lib/gates";
+import { clerkOptions, isFromAnotherSite } from "~/lib/auth-site";
 
 export default clerkMiddleware(async (auth, request) => {
   const path = request.nextUrl.pathname;
   const isSignIn = path === "/signin" || path.startsWith("/signin/");
 
-  const gated =
-    process.env.VERCEL_ENV === "production" ? await isAppGated() : false;
-
-  if (gated) {
-    // Fleet lock: entire site requires a Clerk session.
-    await auth.protect();
-    return;
-  }
-
-  // Normal mode: app is private; /signin stays public.
+  // The app is private; only /signin stays public.
   if (!isSignIn) {
-    await auth.protect({
-      unauthenticatedUrl: new URL("/signin", request.url).toString(),
-    });
+    const { sessionClaims } = await auth.protect();
+    if (isFromAnotherSite(sessionClaims)) {
+      return new NextResponse("This session is for another site.", {
+        status: 403,
+      });
+    }
   }
-});
+}, clerkOptions);
 
 export const config = {
   matcher: [

@@ -8,6 +8,7 @@ import { Inter } from "next/font/google";
 
 import { ThemeProvider } from "~/components/theme-provider";
 import { Toaster } from "~/components/ui/sonner";
+import { clerkOptions } from "~/lib/auth-site";
 import { TRPCReactProvider } from "~/trpc/react";
 
 const siteUrl = "https://budget.uptonm.dev";
@@ -74,7 +75,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`font-sans ${inter.variable}`}>
-        <ClerkProvider>
+        <ClerkProvider signInUrl={clerkOptions.signInUrl}>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"

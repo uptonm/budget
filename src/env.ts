@@ -13,8 +13,6 @@ export const env = createEnv({
       .enum(["development", "test", "production"])
       .default("development"),
     CLERK_SECRET_KEY: z.string().optional(),
-    GATES_ORG_ID: z.string().optional(),
-    GATES_APP_ID: z.string().optional(),
     UPLOADTHING_TOKEN: z.string().optional(),
   },
   client: {
@@ -26,8 +24,6 @@ export const env = createEnv({
     DB_URL: process.env.DB_URL,
     NODE_ENV: process.env.NODE_ENV,
     CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
-    GATES_ORG_ID: process.env.GATES_ORG_ID,
-    GATES_APP_ID: process.env.GATES_APP_ID,
     UPLOADTHING_TOKEN: process.env.UPLOADTHING_TOKEN,
     NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:
       process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
