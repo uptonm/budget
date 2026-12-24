@@ -15,8 +15,10 @@ test("the live site signs people in at auth.uptonm.dev and gets them back", asyn
 
 test.each([
   ["made for this site", { azp: "https://budget.uptonm.dev" }, false],
-  ["made for the auth site", { azp: "https://auth.uptonm.dev" }, true],
+  ["made for the auth site", { azp: "https://auth.uptonm.dev" }, false],
   ["made for Agent Tools", { azp: "https://tools.uptonm.dev" }, true],
+  ["made for Facet", { azp: "https://facet.uptonm.dev" }, true],
+  ["made for a lookalike", { azp: "https://auth.uptonm.dev.example" }, true],
   ["that names no site", {}, false],
   ["with an empty site", { azp: "" }, false],
 ])("on the live site, a session %s", async (_, session, refused) => {
@@ -30,3 +32,18 @@ test("previews keep their own form and take their own sessions", async () => {
   expect(signInPage).toBeUndefined();
   expect(isFromAnotherSite({ azp: "https://preview.example.com" })).toBe(false);
 });
+
+test("the refusal names the site and leads to a new session", async () => {
+  const { refusalPage } = await load("live");
+  const page = refusalPage({ azp: "https://tools.uptonm.dev" });
+  expect(page).toContain("This session is for tools.uptonm.dev.");
+  expect(page).toContain('href="/signin?again"');
+});
+
+test.each(["https://a.dev/<script>", "javascript:alert(1)", '"><b>', ""])(
+  "the refusal doesn't repeat %o",
+  async (azp) => {
+    const { refusalPage } = await load("live");
+    expect(refusalPage({ azp })).toContain("This session is for another site.");
+  },
+);
